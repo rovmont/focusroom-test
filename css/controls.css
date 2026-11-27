@@ -1,7 +1,7 @@
 /* ---------- v3.4: one control style, no hard outlines ----------
    Every button and chip is a borderless tinted pane. Selection = more tint + lift, never a stroke.
    Same press (spring scale) and hover (soft lift) everywhere. */
-.btn,.fchip,.choice,.pick,.react-grid button,.acc-pick button,.seg,.res,.qlist li,.stepper>button:not(.btn),.tab,.chip,.field,.desk,.proof,.res-chip,.now-speaking,.task-banner,.checkline,.tip,.consent section,.drop,.test-tools,.room.waiting{border:0!important}
+.btn,.fchip,.choice,.pick,.react-grid button,.acc-pick button,.seg,.res,.qlist li,.stepper>button:not(.btn),.tab,.chip,.field,.desk,.proof,.res-chip,.now-speaking,.task-banner,.checkline,.tip,.consent section,.drop,.test-tools,.room.waiting,.dd-trigger,.dd-menu,.dd-chk{border:0!important}
 .btn{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),0 1px 2px rgba(15,59,41,.06);transition:transform .45s var(--spring),background .2s,box-shadow .25s}
 .btn:hover:not(:disabled){box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),0 6px 16px rgba(15,59,41,.14)}
 .btn:active:not(:disabled){transform:scale(.95)}
@@ -12,14 +12,14 @@
 .btn-danger{background:rgba(161,46,56,.09);color:#8f2530}
 .btn-danger:hover:not(:disabled){background:rgba(161,46,56,.14)}
 .btn-gold{background:rgba(201,143,34,.15);color:#6b4908}
-.hero .btn-outline{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28)}
-.hero .btn-outline:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.hero .btn-outline,.plus-hero .btn-light{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28)}
+.hero .btn-outline:hover:not(:disabled),.plus-hero .btn-light:hover:not(:disabled){background:rgba(255,255,255,.24)}
 .track-pill,.track-pill.paused{border:0}
 
 /* chips, choices, tabs: tinted panes; selected = deeper tint + lift */
 .fchip,.choice,.pick,.react-grid button,.acc-pick button,.res,.qlist li,.stepper>button:not(.btn),.tab{background:rgba(255,255,255,.66);box-shadow:0 1px 2px rgba(15,59,41,.05),0 4px 14px rgba(15,59,41,.05);transition:transform .45s var(--spring),background .2s,box-shadow .25s}
 .fchip:hover,.choice:hover,.pick:hover,.react-grid button:hover,.acc-pick button:hover,.tab:hover,.stepper>button:not(.btn):hover{background:rgba(255,255,255,.88);box-shadow:0 1px 2px rgba(15,59,41,.05),0 8px 20px rgba(15,59,41,.09)}
-.fchip:active,.choice:active,.pick:active,.react-grid button:active,.acc-pick button:active,.tab:active,.stepper>button:not(.btn):active,.desk.clickable:active{transform:scale(.95)}
+.fchip:active,.choice:active,.pick:active,.react-grid button:active,.acc-pick button:active,.tab:active,.stepper>button:not(.btn):active,.desk.clickable:active,.dd-trigger:active{transform:scale(.95)}
 .fchip.on{background:rgba(18,122,80,.92);color:#fff;box-shadow:0 4px 14px rgba(18,122,80,.25)}
 .choice.selected,.pick.selected,.acc-pick button.on{background:rgba(31,158,108,.16);color:var(--forest);box-shadow:0 6px 18px rgba(31,158,108,.18)}
 .tab{opacity:.8}

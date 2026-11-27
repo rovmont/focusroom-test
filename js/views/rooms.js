@@ -1,14 +1,62 @@
 /* ---------- lobby lists ---------- */
-function filters(){
-  const dom=campusDomain();
-  return `<div class="filters-stack">
-   <div class="filters"><span style="font-size:12px;font-weight:800;color:var(--muted);margin-right:4px">Course / topic ${tier('should')}</span>${['All',...TAGS].map(t=>`<button class="fchip ${filterTag===t?'on':''}" onclick="filterTag='${t}';render()">${t==='All'?'All':'#'+t}</button>`).join('')}</div>
+function activeTags(){return filterTags.length?filterTags:(filterTag!=='All'?[filterTag]:[]);}
+function toggleTag(t){
+  const cur=activeTags();
+  filterTag='All';
+  filterTags=cur.includes(t)?cur.filter(x=>x!==t):[...cur,t];
+  render();
+}
+function toggleVisFilter(v){filterVis=(filterVis===v?'all':v);render();}
+function clearFilters(){filterTag='All';filterTags=[];filterVis='all';filterCampus=false;render();}
+function filteredRooms(kind){
+  const dom=campusDomain(),tags=activeTags();
+  return rooms.filter(r=>r.kind===kind
+    &&(!tags.length||r.tags.some(t=>tags.includes(t)))
+    &&(filterVis==='all'||r.vis===filterVis)
+    &&(!filterCampus||r.campus===dom));
+}
+function filters(kind,matchCount){
+  const dom=campusDomain(),tags=activeTags();
+  const activeCount=tags.length+(filterVis!=='all'?1:0)+(filterCampus?1:0);
+  const summary=[];
+  if(tags.length)summary.push(tags.length===1?'#'+tags[0]:`${tags.length} topics`);
+  if(filterVis==='private')summary.push('Private');
+  if(filterVis==='public')summary.push('Open 3+');
+  if(filterCampus)summary.push('@'+dom);
+  return `<div class="filters-stack filters-desktop">
+   <div class="filters"><span style="font-size:12px;font-weight:800;color:var(--muted);margin-right:4px">Course / topic ${tier('should')}</span><button class="fchip ${!tags.length?'on':''}" onclick="filterTag='All';filterTags=[];render()">All</button>${TAGS.map(t=>`<button class="fchip ${tags.includes(t)?'on':''}" onclick="toggleTag('${t}')">#${t}</button>`).join('')}</div>
    <div class="filters"><span style="font-size:12px;font-weight:800;color:var(--muted);margin-right:4px">Access</span>
     <button class="fchip ${filterVis==='all'?'on':''}" onclick="filterVis='all';render()">All rooms</button>
-    <button class="fchip ${filterVis==='private'?'on':''}" onclick="filterVis='private';render()">${ic('lock')} Private (Invite-only)</button>
-    <button class="fchip ${filterVis==='public'?'on':''}" onclick="filterVis='public';render()">Open campus (3+ min)</button>
+    <button class="fchip ${filterVis==='private'?'on':''}" onclick="toggleVisFilter('private')">${ic('lock')} Private (Invite-only)</button>
+    <button class="fchip ${filterVis==='public'?'on':''}" onclick="toggleVisFilter('public')">Open campus (3+ min)</button>
     <button class="fchip ${filterCampus?'on':''}" onclick="filterCampus=!filterCampus;render()">${ic('shield')} @${esc(dom)} only</button>
    </div>
+  </div>
+  <div class="filter-dd ${filtersOpen?'open':''}">
+   <button type="button" class="dd-trigger" aria-expanded="${filtersOpen}" onclick="filtersOpen=!filtersOpen;render()">
+    <span class="dd-left">${ic('sliders')} <b>Filters</b>${activeCount?`<span class="dd-count">${activeCount}</span>`:''}</span>
+    <span class="dd-summary">${summary.length?esc(summary.join(' · ')):'All topics & access'}</span>
+    <span class="dd-chev">${ic('chevL')}</span>
+   </button>
+   ${filtersOpen?`<div class="dd-menu">
+    <div class="dd-group">
+     <div class="dd-title">Course / topic ${tier('should')}</div>
+     <div class="dd-checks">${TAGS.map(t=>`<label class="dd-chk"><input type="checkbox" ${tags.includes(t)?'checked':''} onchange="toggleTag('${t}')"><span>#${esc(t)}</span></label>`).join('')}</div>
+    </div>
+    <div class="divider" style="margin:12px 0"></div>
+    <div class="dd-group">
+     <div class="dd-title">Access &amp; campus</div>
+     <div class="dd-checks dd-checks-1">
+      <label class="dd-chk"><input type="checkbox" ${filterVis==='private'?'checked':''} onchange="toggleVisFilter('private')"><span>${ic('lock')} Private (Invite-only)</span></label>
+      <label class="dd-chk"><input type="checkbox" ${filterVis==='public'?'checked':''} onchange="toggleVisFilter('public')"><span>Open campus (3+ min)</span></label>
+      <label class="dd-chk"><input type="checkbox" ${filterCampus?'checked':''} onchange="filterCampus=!filterCampus;render()"><span>${ic('shield')} @${esc(dom)} only</span></label>
+     </div>
+    </div>
+    <div class="dd-foot">
+     <button type="button" class="btn btn-light btn-sm" onclick="clearFilters()" ${activeCount?'':'disabled'}>Reset</button>
+     <button type="button" class="btn btn-primary btn-sm" onclick="filtersOpen=false;render()">Show ${matchCount} room${matchCount===1?'':'s'}</button>
+    </div>
+   </div>`:''}
   </div>`;
 }
 function tabs(cur){return `<div class="tabs"><button class="tab ${cur==='solo'?'on':''}" onclick="go('solo')"><b>Solo sprint</b><small>Immediate start, first-step ramp, quiet corner</small></button><button class="tab ${cur==='focus'?'on':''}" onclick="go('focus')"><b>Focus rooms</b><small>Silent, avatar only, mics off</small></button><button class="tab ${cur==='study'?'on':''}" onclick="go('study')"><b>Study sessions</b><small>Host screen share and turn-based talking</small></button></div>`;}
@@ -37,18 +85,14 @@ function scheduleStrip(kind){
 }
 function toggleSlot(id){const s=upcomingSlots.find(x=>x.id===id);if(!s)return;s.reserved=!s.reserved;toast(s.reserved?`Spot reserved for ${s.name} (${s.time})`:'Reservation removed');render();}
 function listPage(kind){
-  const dom=campusDomain();
-  const list=rooms.filter(r=>r.kind===kind
-    &&(filterTag==='All'||r.tags.includes(filterTag))
-    &&(filterVis==='all'||r.vis===filterVis)
-    &&(!filterCampus||r.campus===dom));
+  const list=filteredRooms(kind);
   const intro=kind==='focus'
     ?{h:'Focus rooms',p:'Silent rooms where everyone works on their own task. Join an open campus room (3+ minimum) or start a private invite-only room with familiar classmates.'}
     :{h:'Study sessions',p:'Work alone first, then talk it through. Open campus sessions start at 3+; private classmate rooms start right away.'};
   return `<main class="page shell"><div class="page-top"><div><div class="kicker">Explore rooms · sample campus</div><h2>${intro.h}</h2><p class="page-sub">${intro.p}</p></div>
   <div class="top-actions"><div class="mini-card">Verified as<br><strong>${esc(verified||'Campus student')}</strong></div>${btn(ic('plus')+' Create a room',`openCreate('${kind}')`,'btn-dark')}</div></div>
   ${tabs(kind)}
-  ${filters()}
+  ${filters(kind,list.length)}
   <div class="room-grid" style="margin-top:16px">${list.length?list.map(roomCard).join(''):'<div class="empty">No rooms match these filters right now. Try clearing a filter, creating a private room, or starting a Solo sprint.</div>'}</div>
   ${scheduleStrip(kind)}
   <p class="quiet" style="margin-top:22px">Rooms, classmates, and timers are simulated for usability testing. Timers keep running while you browse.</p></main>`;

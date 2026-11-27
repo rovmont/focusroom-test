@@ -35,7 +35,7 @@ let upcomingSlots=[
  {id:'u3',kind:'focus',time:'Tomorrow · 8:00 AM',name:'Morning First-Step Block',len:25,tags:['Engineering','Board exam review'],spots:6,reserved:false}
 ];
 
-let verified=false,consented=false,page='welcome',S=null,filterTag='All',filterVis='all',filterCampus=false,showTiers=true,pendingAfter=null,modalName='';
+let verified=false,consented=false,page='welcome',S=null,filterTag='All',filterTags=[],filterVis='all',filterCampus=false,filtersOpen=false,showTiers=true,pendingAfter=null,modalName='';
 let calmMode=false,lowBw=false;
 let soloDraft={pace:'steady',task:'Review my course notes',parts:5,firstStep:'Open notes & read heading 1',corner:true};
 let profile={color:'av-you',acc:'',plus:false};
