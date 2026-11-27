@@ -9,11 +9,14 @@ function counted(){return log.filter(l=>!l.uncounted);}
 function streak(){const days=new Set(counted().map(l=>l.d));let s=0;for(let d=days.has(0)?0:-1;days.has(d);d--)s++;return s;}
 function room(id){return rooms.find(r=>r.id===id);}
 function rand(n){return Math.floor(Math.random()*n);}
-function isWorking(r){return r.phase==='focus'||r.phase==='work';}
+function isWorking(r){return r.phase==='focus'||r.phase==='work'||r.phase==='solo';}
 function phaseLen(r){return isWorking(r)?r.len*60:r.phase==='break'?BREAK_LEN:r.phase==='discuss'?r.disc*60:0;}
-function phaseName(r){return {focus:'Focus sprint',work:'Work block',break:'Shared break',discuss:'Discussion round',lobby:'Getting ready'}[r.phase];}
+function phaseName(r){return {solo:'Solo sprint',focus:'Focus sprint',work:'Work block',break:'Shared break',discuss:'Discussion round',lobby:'Getting ready'}[r.phase];}
 function phaseText(r){
-  if(r.phase==='lobby')return `Starting · ${Math.min(r.count,3)}/3 ready`;
-  return `${{focus:'Focus',work:'Work block',break:'Break',discuss:'Discussion'}[r.phase]} · ${fmt(r.remain)}`;
+  if(r.phase==='lobby')return r.vis==='private'?`Ready · ${r.count} in`:`Starting · ${Math.min(r.count,3)}/3 ready`;
+  return `${{solo:'Solo',focus:'Focus',work:'Work block',break:'Break',discuss:'Discussion'}[r.phase]} · ${fmt(r.remain)}`;
 }
+function campusDomain(){if(!verified||!verified.includes('@'))return 'university.edu.ph';return verified.split('@')[1].toLowerCase();}
+function toggleCalm(){calmMode=!calmMode;document.body.classList.toggle('calm-view',calmMode);rerender();toast(calmMode?'Calm view on · peer animations dimmed':'Calm view off');}
+function toggleLowBw(){lowBw=!lowBw;document.body.classList.toggle('low-bw',lowBw);if(lowBw)setAmbient('off');rerender();toast(lowBw?'Low-data mode on · reduced effects':'Low-data mode off');}
 function rerender(){const y=window.scrollY;render();window.scrollTo(0,y);}

@@ -12,7 +12,7 @@ function joinRoom(kind){
   const r=room(S.pending);
   if(r.phase==='lobby'&&!r.mine){r.count++;r.youCounted=true;}
   const peers=makePeers(r);
-  S={kind,room:r,task,total,done:0,peers,elapsed:0,activeSec:0,check:null,autoChecked:false,wrapShown:false,ended:false,ready:false,countdown:null,sprintNo:1,leaveSim:kind==='focus'&&peers.length>=3,results:null,
+  S={kind,room:r,task,total,done:0,peers,elapsed:0,activeSec:0,driftSec:0,drifting:false,recallNote:'',check:null,autoChecked:false,wrapShown:false,ended:false,ready:false,countdown:null,sprintNo:1,leaveSim:kind==='focus'&&peers.length>=3,results:null,
      queue:[],speaker:null,spkLeft:0,host:null,sharing:false,camOn:false};
   S.checkAt=Math.min(Math.floor(phaseLen(r)/2),r.remain-90);if(r.phase!=='lobby')S.started=true;
   if(kind==='study'){

@@ -9,3 +9,4 @@ document.addEventListener('wheel',()=>{track.last=Date.now();track.kind='cursor'
 function idleSecs(){return Math.floor((Date.now()-track.last)/1000);}
 function myAct(){const s=idleSecs();return s<IDLE_AFTER?track.kind:s<AWAY_AFTER?'idle':'away';}
 function trackingOn(){return S&&S.room&&isWorking(S.room)&&!S.ended;}
+function backOnTask(){track.last=Date.now();track.kind='cursor';if(S){S.drifting=false;toast('Back on task · momentum resumed');}rerender();}

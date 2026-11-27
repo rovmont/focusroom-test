@@ -11,8 +11,10 @@ function castVote(yes){const v=voteState;v.mine=true;if(yes)v.yes++;renderModal(
 function peerRows(){return S.peers.map(p=>({name:p.name,ini:p.ini,color:p.color,task:p.task,result:p.left?'Left early':p.fin?'Completed':p.done/p.total>=.5?'Partially completed':'Need more time',shared:p.left,proof:!p.left}));}
 function finish(withProof){
   const r=S.room;log.forEach(l=>l.fresh=false);
-  log.push({d:0,kind:S.kind,room:r.name,task:S.task,result:wrapPick,note:S.check?.note||'',proof:withProof,proofName:withProof?S.proof.file:'',uncounted:!withProof,min:r.len,active:pct(),fresh:true});
+  const pType=withProof?wrapProofMode:'none';
+  log.push({d:0,kind:S.kind,room:r.name,task:S.task,firstStep:S.firstStep||'',result:wrapPick,note:S.check?.note||'',proof:withProof,proofType:pType,proofName:withProof&&pType==='file'&&S.proof?S.proof.file:'',recallNote:withProof&&pType==='recall'?(S.recallNote||'').trim():'',uncounted:!withProof,min:r.len,driftMin:Math.round((S.driftSec||0)/60),active:pct(),fresh:true});
   if(wrapPick==='Completed')S.done=S.total;
+  if(S.kind==='solo'){S.ended=true;setAmbient('off');closeModal();go('outcome');return;}
   const rows=peerRows();
   // One classmate skips proof in the first wrap-up of a session, then now and then, so the warning shows up in the demo
   const active=rows.filter(x=>!x.shared);if(active.length>=2&&(!S.skipShown||Math.random()<.35)){active[rand(active.length)].proof=false;S.skipShown=true;}
@@ -21,7 +23,8 @@ function finish(withProof){
   openModal('reveal');waitForRoom();
 }
 function endAfterReveal(){if(S.room.youCounted){S.room.count--;S.room.youCounted=false;}S.ended=true;setAmbient('off');go('outcome');}
-function createRoom(e){e&&e.preventDefault&&e.preventDefault();const k=createKind;const name=document.getElementById('cName').value.trim()||'My study room';
-  const r={id:'n'+Date.now(),kind:k,name,subject:document.getElementById('cSubject').value.trim()||'General',len:+document.getElementById('cLen').value,phase:'lobby',remain:0,count:1,capacity:+document.getElementById('cCap').value,desc:'Created by you. Share the invite with classmates.',tags:[document.getElementById('cTag').value],mine:true,youCounted:true,resources:[]};
+function createRoom(e){e&&e.preventDefault&&e.preventDefault();const k=createKind,vis=createVis;const name=document.getElementById('cName').value.trim()||'My study room';
+  const sameCampus=document.getElementById('cCampus')?.checked;
+  const r={id:'n'+Date.now(),kind:k,vis,campus:sameCampus?campusDomain():'any',name,subject:document.getElementById('cSubject').value.trim()||'General',len:+document.getElementById('cLen').value,phase:'lobby',remain:0,count:1,capacity:+document.getElementById('cCap').value,desc:vis==='private'?'Private invite-only room for familiar classmates. Starts immediately.':'Created by you. Share the invite with classmates.',tags:[document.getElementById('cTag').value],mine:true,youCounted:true,resources:[]};
   if(k==='study'){r.disc=+document.getElementById('cDisc').value;r.video=document.getElementById('cVideo').value==='1';r.screen='board';}
-  rooms.unshift(r);filterTag='All';closeModal();go(k);toast('Room created. It starts when 2 more students join.');}
+  rooms.unshift(r);filterTag='All';filterVis='all';closeModal();go(k);toast(vis==='private'?'Private room ready. Share the invite or enter right away.':'Open room created. It starts when 2 more students join.');}

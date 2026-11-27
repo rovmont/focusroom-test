@@ -40,9 +40,10 @@
 .room.waiting{background:rgba(255,255,255,.48)}
 .consent section{background:rgba(15,110,72,.05)}
 .consent section.never{background:rgba(161,46,56,.06)}
-.tip,.task-banner,.checkline,.drop,.test-tools{background:rgba(15,110,72,.05)}
+.tip,.task-banner,.checkline,.drop,.test-tools,.launch-card,.corner-box,.calm-peers{background:rgba(15,110,72,.05)}
 .tip.wont{background:rgba(161,46,56,.05)}
 .now-speaking{background:rgba(63,104,194,.1)}.now-speaking.empty{background:rgba(15,110,72,.05)}
+.btn-light.is-on{background:rgba(18,122,80,.92);color:#fff}
 
 /* hero preview: whiter, and the task card floats above it */
 .preview-card{--pane:rgba(255,255,255,.95)}

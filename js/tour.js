@@ -4,21 +4,21 @@
    then puts the session and sign-in back the way they were when it ends. */
 const TOUR_EMAIL='demo.student@university.edu.ph';
 const TOUR=[
- {title:'Welcome to FocusRoom',text:'Study beside other verified students as an avatar, with no webcam. This quick tour points out the main features. It takes about a minute.',show:()=>tourGo('welcome')},
- {sel:'.hero-ctas',title:'Two kinds of rooms',text:'Focus rooms are silent and avatar only. Study sessions add a host who shares the screen and a turn-based discussion. Joining asks for your school email and your OK on activity tracking.',show:()=>tourGo('welcome')},
- {sel:'#nav,#tabbar',title:'Getting around',text:'Switch between focus rooms, study sessions, your private log, Plus, and the feature map from here.',show:()=>tourGo('welcome')},
- {sel:'.room-grid .room',title:'A room at a glance',text:"Each card shows the room's phase and a timer everyone shares, its course tags, and whether mics are on. A room only starts once 3 students are in, so there are no 1-on-1 rooms.",show:()=>{tourSignIn();tourGo('focus');}},
- {sel:'.phase-bar',title:'One shared rhythm',text:'Inside a focus room, everyone sprints and breaks at the same time, and late joiners finish with the group. The room goal counts the tasks the whole room has finished.',show:()=>tourRoom('a')},
- {sel:'#desks',title:'Seen working, not watched',text:"Every desk shows a classmate's task, their progress, and whether they're typing, using the cursor, idle, or away. Tap a desk to send a silent reaction. There's no chat.",show:()=>tourRoom('a')},
- {sel:'#trackPill',title:'Activity tracking',text:"Tracking only notes that you typed or moved your cursor, never what you typed or what's on your screen. It pauses during breaks. Tap it any time to see exactly what's tracked.",show:()=>tourRoom('a')},
+ {title:'Welcome to FocusRoom',text:'Study solo with a first-step launchpad, or side by side with verified classmates as an avatar—no webcam needed. This quick tour takes about a minute.',show:()=>tourGo('welcome')},
+ {sel:'.hero-ctas',title:'Three ways to focus',text:'Start a Solo sprint right away, join silent Focus rooms (private or 3+ open campus), or join Study sessions with turn-based talking.',show:()=>tourGo('welcome')},
+ {sel:'#nav,#tabbar',title:'Getting around',text:'Switch between Solo, Focus rooms, Study sessions, your private Log, Plus, and the Feature map from here.',show:()=>tourGo('welcome')},
+ {sel:'.solo-card',title:'Solo sprint launchpad',text:'More than a basic Pomodoro: match your energy level (15m/25m/50m), commit to a tiny 2-minute first step, and optionally enable the anonymous Quiet Campus Corner.',show:()=>{tourSignIn();tourGo('solo');}},
+ {sel:'.room-grid .room',title:'Private or campus-open rooms',text:'Filter by course tag, private invite-only classmate rooms (start right away), or open campus rooms (3+ student safety rule). Scroll down for free upcoming scheduled blocks.',show:()=>{tourSignIn();tourGo('focus');}},
+ {sel:'.phase-bar',title:'One shared rhythm',text:'Inside a focus room, everyone sprints and breaks at the same time. Clear mic/cam status pills and Calm view keep distractions low.',show:()=>tourRoom('a')},
+ {sel:'#desks',title:'Seen working, not watched',text:"Every desk shows a classmate's task, progress, and whether they're typing, using the cursor, idle, or away. Tap a desk to send a silent reaction.",show:()=>tourRoom('a')},
+ {sel:'#trackPill',title:'Activity tracking',text:"Tracking only notes that you typed or moved your cursor—never keystrokes, screens, or personal history. Tap it any time to see what's tracked.",show:()=>tourRoom('a')},
  {sel:'.fs-side .panel',title:'Your task, out in the open',text:'Declare one task when you join and mark parts done as you go. A check-in halfway through keeps you on track.',show:()=>tourRoom('a')},
- {sel:'.modal .drop',modal:'wrap',title:'Proof at the end of each sprint',text:"When the sprint ends, you upload proof of your work. A quick check (simulated in this prototype) summarizes the file and confirms it matches your task. Only you see the file. Without proof, the sprint won't count in your log.",show:tourWrap},
- {sel:'.modal .reveal-list',narrow:'.modal .proof-warn',modal:'reveal',title:'Results, revealed together',text:"The session waits until everyone has shared. Then the room sees each person's result and whether their proof was checked. If someone skips proof, everyone is told, and that sprint won't count in their log.",show:tourReveal},
- {sel:'.fs-side .panel:last-child',title:'Safety built in',text:'Flag anyone who breaks the room rules, and the rest of the room votes on removing them.',show:()=>tourRoom('a')},
+ {sel:'.modal .drop',modal:'wrap',title:'Flexible verification at wrap-up',text:"Upload proof of work OR write a 1-sentence recall summary when reading or reviewing. Only you see your file or note.",show:tourWrap},
+ {sel:'.modal .reveal-list',narrow:'.modal .proof-warn',modal:'reveal',title:'Results, revealed together',text:"In group rooms, everyone's result appears together once all have shared. Unverified sprints don't count toward your streak.",show:tourReveal},
  {sel:'.stage',title:'Study sessions share a screen',text:'A host shares the problem set while everyone works on their own. The host role rotates each block.',show:()=>tourRoom('d')},
  {sel:'#qpanel',title:'Talk in turns',text:'In the discussion round, raise your hand to join the queue. Your mic turns on only for your own turn.',show:()=>tourRoom('d')},
- {sel:'.stats',title:'Your private log',text:'Your streak, sessions, and active time are visible only to you. There are no leaderboards.',show:()=>{tourSignIn();tourGo('log');}},
- {title:"That's the tour",text:'Open the feature map to see every feature with a “Show me” button, or explore the app on your own from the home page. You can replay this tour from the feature map.'}
+ {sel:'.stats',title:'Your private log',text:'Your streak, solo & group sessions, drift time, and recall summaries stay private to you. No leaderboards.',show:()=>{tourSignIn();tourGo('log');}},
+ {title:"That's the tour",text:'Open the feature map to jump to any feature, or start a Solo sprint right away. You can replay this tour from the feature map.'}
 ];
 let tourI=null,tourSaved=null,tourTimer=null;
 
