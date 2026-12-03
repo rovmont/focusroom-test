@@ -16,7 +16,7 @@ function summaryPage(){
      <div class="sb-copy"><b>Solo Sprint</b><small>3-step start · 2-min launchpad &amp; drift pulse</small></div>
     </section>
 
-    <section class="sb-tile sb-dark b-edu" style="--i:2;--ox:8px;--oy:22px">
+    <section class="sb-tile sb-dark b-edu" style="--w:1;--fx:-20px;--fy:-88px;--rx:9deg;--ry:0deg">
      <div class="sb-shield">${ic('shield')}</div>
      <div class="sb-copy"><b>.edu Verified</b><small>School emails only</small></div>
     </section>
