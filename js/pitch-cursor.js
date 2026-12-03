@@ -27,7 +27,7 @@
     {find:()=>document.querySelector('#driftBanner .btn-primary')},
     {find:()=>byText('.test-tools button','End block'),act:el=>{el.click();if(S&&S.room)S.room.remain=2;}},
     {find:()=>document.querySelector('#modalRoot .choices-compact .choice:first-child'),fastFinish:true},
-    {find:()=>document.getElementById('recallEntry'),act:el=>{el.value='Solved item 1 cleanly';onRecallInput(el);el.focus();}},
+    {find:()=>document.getElementById('recallEntry'),act:el=>{el.value='Solved item 1 cleanly';onRecallInput(el);el.blur();}},
     {find:()=>document.getElementById('wrapShareBtn')},
 
     // Scene 3: Focus rooms lobby, 2-step create, swipe toast & silent desk
@@ -48,7 +48,7 @@
     {find:()=>byText('.test-tools button','End block'),act:el=>{el.click();if(S&&S.room)S.room.remain=2;}},
     {find:()=>document.querySelector('#modalRoot .choices-compact .choice:first-child'),fastFinish:true},
     {find:()=>byText('#modalRoot .seg button','recall')},
-    {find:()=>document.getElementById('recallEntry'),act:el=>{el.value='Finished OS notes';onRecallInput(el);el.focus();}},
+    {find:()=>document.getElementById('recallEntry'),act:el=>{el.value='Finished OS notes';onRecallInput(el);el.blur();}},
     {find:()=>document.getElementById('wrapShareBtn')},
     {find:()=>modalBtn('.btn-light','Leave'),fastReveal:true},
 
@@ -66,7 +66,7 @@
     // Scene 5: My log & My profile customization
     {find:()=>byText('.nav-link','My log')},
     {find:()=>byText('.nav-link','Profile')},
-    {find:()=>document.getElementById('profIni'),act:el=>{el.value='JD';profile.initials='JD';updateAvatarPreview();el.focus();}},
+    {find:()=>document.getElementById('profIni'),act:el=>{el.value='JD';profile.initials='JD';updateAvatarPreview();el.blur();}},
     {find:()=>document.querySelector('.sw.av-blue')},
     {find:()=>byText('.acc-pick button','Headphones')}
   ];
@@ -80,22 +80,21 @@
   cur.innerHTML='<svg viewBox="0 0 28 28"><path d="M5 3l17 11-7.2 1.8L11.2 23 5 3z" fill="#0f3b29" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span class="pc-ripple"></span>';
   document.body.appendChild(cur);
 
-  const ring=document.createElement('div');
-  ring.id='pitchTargetRing';
-  ring.className='pitch-target-ring';
-  ring.setAttribute('aria-hidden','true');
-  document.body.appendChild(ring);
+  function blurField(){
+    const ae=document.activeElement;
+    if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))ae.blur();
+  }
 
   function centerOf(el){
     const r=el.getBoundingClientRect();
-    return {x:r.left+Math.min(r.width*0.62,r.width-12),y:r.top+Math.min(r.height*0.62,r.height-10),r};
+    return {x:r.left+Math.min(r.width*0.62,r.width-12),y:r.top+Math.min(r.height*0.62,r.height-10)};
   }
 
   function placeCursor(scrollIfNeeded){
-    if(!active||idx>=STEPS.length){cur.style.opacity='0';ring.style.opacity='0';return;}
+    if(!active||idx>=STEPS.length){cur.style.opacity='0';return;}
     const st=STEPS[idx];
     const el=st.find&&st.find();
-    if(!el||!el.isConnected){ring.style.opacity='0';return;}
+    if(!el||!el.isConnected)return;
     const r=el.getBoundingClientRect();
     const outOfView=r.top<74||r.bottom>window.innerHeight-24;
     if(scrollIfNeeded&&outOfView&&el!==lastTarget){
@@ -109,10 +108,6 @@
     const {x,y}=centerOf(el);
     cur.style.opacity='1';
     cur.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
-    ring.style.opacity='1';
-    ring.style.width=`${Math.round(r.width+10)}px`;
-    ring.style.height=`${Math.round(r.height+10)}px`;
-    ring.style.transform=`translate3d(${Math.round(r.left-5)}px,${Math.round(r.top-5)}px,0)`;
   }
 
   function pulseClick(){
@@ -140,10 +135,11 @@
         if(st.act)st.act(el);
         else el.click();
       }finally{synthetic=false;}
+      blurField();
       idx++;
       busy=false;
       lastTarget=null;
-      setTimeout(()=>placeCursor(true),90);
+      setTimeout(()=>{blurField();placeCursor(true);},90);
     },120);
   }
 
@@ -156,14 +152,18 @@
 
   window.addEventListener('keydown',e=>{
     if(!active)return;
-    if(e.key==='Escape'&&!modalName){active=false;cur.remove();ring.remove();return;}
-    if((e.key==='ArrowRight'||e.key===' ')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){
+    if(e.key==='Escape'&&!modalName){active=false;cur.remove();return;}
+    if(e.key==='ArrowRight'||e.key===' '){
       e.preventDefault();
+      e.stopImmediatePropagation();
+      blurField();
       triggerStep();
     }
-  });
+  },true);
 
-  const obs=new MutationObserver(()=>{if(active)requestAnimationFrame(()=>placeCursor(false));});
+  document.addEventListener('focusin',()=>{if(active)setTimeout(blurField,0);},true);
+
+  const obs=new MutationObserver(()=>{if(active)requestAnimationFrame(()=>{blurField();placeCursor(false);});});
   obs.observe(document.body,{childList:true,subtree:true});
   window.addEventListener('scroll',()=>placeCursor(false),{passive:true});
   window.addEventListener('resize',()=>placeCursor(false),{passive:true});

@@ -154,5 +154,4 @@ html.lg-refract .glass.refract::before{filter:url(#lgRefract)}
 .pitch-cursor .pc-ripple{position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
 .pitch-cursor.clicking .pc-ripple{animation:pcRipple .32s ease-out}
 @keyframes pcRipple{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.8)}}
-.pitch-target-ring{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2px rgba(31,158,108,.45),0 0 18px rgba(31,158,108,.22);opacity:0;transition:transform .42s cubic-bezier(.22,1,.36,1),width .28s ease,height .28s ease,opacity .2s ease}
 
