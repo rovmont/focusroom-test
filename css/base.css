@@ -14,7 +14,8 @@
 body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 var(--sans)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:focus,input:focus,textarea:focus,select:focus,a:focus,
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:none}
 a{color:var(--forest2)}
 h1,h2,h3{text-wrap:balance}
 .shell{max-width:1224px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
