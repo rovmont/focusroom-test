@@ -89,10 +89,12 @@ function safetyPanel(){return `<div class="p-title">Safety &amp; trust ${tier('m
   <div class="divider"></div><div class="p-title">Left out on purpose ${tier('wont')}</div>
   <div class="tip wont" style="display:grid;gap:6px"><span><b>No chat box.</b> Use silent reactions${S.kind==='study'?' and speaking turns':''} instead.</span><span><b>No keystroke or screen recording.</b> Tracking only knows that you typed or moved your cursor.</span><span><b>No profile stalking.</b> Classmates never see your email, past logs, or personal profile.</span>${S.kind==='focus'?'<span><b>No cameras or mics.</b> Focus rooms are avatar only.</span>':'<span><b>No required webcam.</b> Camera is optional and only where the room label allows it.</span>'}</div>`;}
 function shortcuts(){const r=S.room;return `<div class="test-tools"><strong>Prototype shortcuts</strong>Jump to moments that normally happen later.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+  ${S.kind==='solo'&&isWorking(r)&&!S.drifting?btn('Simulate drift pause',"simDrift()",'btn-outline btn-sm'):''}
   ${r.phase==='lobby'?'':btn('Preview check-in',"openModal('checkin')",'btn-outline btn-sm')}
   ${isWorking(r)?btn(`Skip to end of ${S.kind==='study'?'work block':'sprint'}`,"skipEnd()",'btn-outline btn-sm'):''}
   ${!isWorking(r)&&r.phase!=='lobby'?btn(S.kind==='study'?'Skip to next work block':'Skip to end of break',"skipEnd()",'btn-outline btn-sm'):''}
   ${S.kind!=='solo'&&S.peers.length?btn('Get a reaction',"fakeReaction()",'btn-outline btn-sm'):''}</div></div>`;}
+function simDrift(){track.last=Date.now()-(IDLE_AFTER+2)*1000;S.drifting=true;S.driftSec=(S.driftSec||0)+60;rerender();toast('Simulated phone drift · tap Back on task');}
 function step(n){const was=S.done>=S.total;S.done=Math.max(0,Math.min(S.total,S.done+n));if(!was&&S.done>=S.total){chime();toast(S.kind==='solo'?'Task complete!':'Task done. The room sees your check mark.');}rerender();}
 function skipEnd(){S.room.remain=isWorking(S.room)?6:3;S.wrapShown=false;}
 function fakeReaction(){const p=S.peers.filter(x=>!x.left)[0];if(!p)return;const r=REACTIONS[rand(4)];floatOn('you',r[0]);toast(`${p.name} sent “${r[1]}”`);}

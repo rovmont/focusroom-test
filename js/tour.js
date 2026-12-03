@@ -25,7 +25,7 @@ let tourI=null,tourSaved=null,tourTimer=null;
 function tourGo(p){if(page!==p)go(p);}
 function tourSignIn(){verified=verified||TOUR_EMAIL;consented=true;}
 function tourRoom(id){
-  tourSignIn();if(S===tourSaved.S)S=null; // the tour uses its own sessions and leaves the visitor's alone
+  tourSignIn();if(tourSaved&&S===tourSaved.S)S=null; // the tour uses its own sessions and leaves the visitor's alone
   if(S&&S.room&&S.room.id===id&&!S.ended)tourGo(S.kind==='study'?'ssession':'fsession');else quickJoin(id);
   S.autoChecked=true; // no check-in popping up mid-tour
 }

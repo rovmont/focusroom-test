@@ -60,7 +60,7 @@ function startSoloSprint(){
   const parts=Math.max(1,Math.min(20,+(pEl?pEl.value:soloDraft.parts)||5));
   soloDraft.task=task;soloDraft.firstStep=firstStep;soloDraft.parts=parts;
   const pace=SOLO_PACES.find(x=>x.id===soloDraft.pace)||SOLO_PACES[1];
-  const r={id:'solo-'+Date.now(),kind:'solo',vis:'private',name:`Solo · ${pace.label}`,len:pace.min,phase:'solo',remain:pace.min*60,count:1,capacity:1,desc:'Private solo sprint with first-step launchpad.'};
+  const r={id:'solo-'+Date.now(),kind:'solo',vis:'private',name:`${pace.label} (${pace.min}m)`,len:pace.min,phase:'solo',remain:pace.min*60,count:1,capacity:1,desc:'Private solo sprint with first-step launchpad.'};
   S={kind:'solo',room:r,task,firstStep,stepDone:false,corner:soloDraft.corner,total:parts,done:0,peers:[],
     elapsed:0,activeSec:0,driftSec:0,drifting:false,launchpadSec:0,launchpadGoal:15,
     check:null,autoChecked:false,wrapShown:false,ended:false,ready:true,countdown:null,sprintNo:1,results:null,

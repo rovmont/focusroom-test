@@ -42,7 +42,7 @@ let profile={color:'av-you',acc:'',plus:false};
 let wrapPick='',wrapProofMode='file',flagPick='',voteState=null,checkPick='',reactTarget=null,leaveTo='';
 const today=new Date();
 let log=[
- {d:0,kind:'solo',room:'Solo sprint · Steady',task:'Review Pharmacology flashcards',firstStep:'Open deck & tag weak cards',result:'Completed',note:'Got through 25 cards cleanly',proof:true,proofType:'recall',recallNote:'Reviewed beta-blocker contraindications and digoxin toxicity signs.',min:25,driftMin:1,active:92},
+ {d:0,kind:'solo',room:'Steady (25m)',task:'Review Pharmacology flashcards',firstStep:'Open deck & tag weak cards',result:'Completed',note:'Got through 25 cards cleanly',proof:true,proofType:'recall',recallNote:'Reviewed beta-blocker contraindications and digoxin toxicity signs.',min:25,driftMin:1,active:92},
  {d:-1,kind:'focus',room:'Library Sprint',task:'Read OS notes, chapter 4',result:'Completed',note:'Done with 3 of 5 sections',proof:true,proofType:'file',min:25,driftMin:4,active:84},
  {d:-1,kind:'study',room:'OS Scheduling Review',task:'Gantt chart drills',result:'Partially completed',note:'2 of 4 charts',proof:true,proofType:'file',min:50,driftMin:14,active:71},
  {d:-2,kind:'study',room:'Peer Study Circle',task:'Stats problem set 6',result:'Completed',note:'Finished 8 of 10',proof:true,proofType:'file',min:40,driftMin:9,active:78},
