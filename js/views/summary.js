@@ -1,4 +1,4 @@
-/* ---------- Apple-Keynote style MVP Summary Bento (v4) ---------- */
+/* ---------- Apple-Keynote style MVP Summary Bento (v3) ---------- */
 function summaryPage(){
   const ini=esc(profile.initials||'JD');
   const col=profile.color||'av-blue';
@@ -6,7 +6,7 @@ function summaryPage(){
   const orbs=Array.from({length:12},(_,i)=>`<span class="sb-orb ${i%3===0?'hi':''}" style="--d:${(i*0.24).toFixed(2)}s"></span>`).join('');
   const bars=[28,54,22,76,62,96,48];
   const days=['M','T','W','T','F','S','S'];
-  return `<main class="sum-stage" aria-label="FocusRoom MVP v4 Summary">
+  return `<main class="sum-stage" aria-label="FocusRoom MVP v3 Summary">
    <button type="button" class="sum-exit" onclick="go('welcome')" aria-label="Back to app">${ic('chevL')} App</button>
    <div class="sum-bento">
 
@@ -16,7 +16,7 @@ function summaryPage(){
      <div class="sb-copy"><b>Solo Sprint</b><small>3-step start · 2-min launchpad &amp; drift pulse</small></div>
     </section>
 
-    <section class="sb-tile sb-dark b-edu" style="--w:1;--fx:-20px;--fy:-88px;--rx:9deg;--ry:0deg">
+    <section class="sb-tile sb-dark b-edu" style="--i:2;--ox:8px;--oy:22px">
      <div class="sb-shield">${ic('shield')}</div>
      <div class="sb-copy"><b>.edu Verified</b><small>School emails only</small></div>
     </section>
@@ -60,7 +60,7 @@ function summaryPage(){
       <div class="sb-logo-wrap"><img src="logo.png" alt="FocusRoom logo"></div>
       <h1 class="sb-wordmark">FocusRoom</h1>
       <p class="sb-tagline">Campus Verified, Camera Safe.</p>
-      <div class="sb-badges"><span>Byte Squad</span><span>MVP v4</span><span>Student-Only</span></div>
+      <div class="sb-badges"><span>Byte Squad</span><span>MVP v3</span><span>Student-Only</span></div>
      </div>
     </section>
 
