@@ -89,6 +89,7 @@ function renderModal(focusFirst){
      <div class="form-grid"><div><label for="cLen" style="margin:10px 0 5px">${k==='study'?'Work block':'Sprint'}</label><select class="field field-sm" id="cLen"><option value="25">25 min</option><option value="50">50 min</option></select></div><div><label for="cCap" style="margin:10px 0 5px">Seats</label><select class="field field-sm" id="cCap">${[3,4,5,6,7,8].map(n=>`<option ${n===6?'selected':''}>${n}</option>`).join('')}</select></div></div>
      ${k==='study'?`<div class="form-grid"><div><label for="cDisc" style="margin:10px 0 5px">Discussion</label><select class="field field-sm" id="cDisc"><option value="10">10 min</option><option value="15">15 min</option></select></div><div><label for="cVideo" style="margin:10px 0 5px">Camera</label><select class="field field-sm" id="cVideo"><option value="0">Off</option><option value="1">Optional</option></select></div></div>`:''}
      <label class="agree" style="margin-top:12px"><input type="checkbox" id="cCampus" checked> <span>Same school only (<b>@${esc(campusDomain())}</b>)</span></label>
+     ${priv?`<label class="agree" style="margin-top:8px"><input type="checkbox" id="cRecur" ${createRecur?'checked':''} onchange="createRecur=this.checked;if(createRecur&&!profile.plus){profile.plus=true;toast('Plus enabled · recurring room unlocked');renderModal();}"> <span>Recurring room for blockmates <span class="plus-badge">Plus</span></span></label>`:''}
      <div class="form-foot"><button type="button" class="btn btn-light" onclick="createStep=1;renderModal(true)">Back</button><button class="btn btn-primary" type="button" onclick="createRoom()">Create room</button></div></div>`;
    }
   }
@@ -119,5 +120,5 @@ window.addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
-let createKind='focus',createVis='private';
-function openCreate(k){createKind=k;createStep=1;openModal('create');}
+let createKind='focus',createVis='private',createRecur=false;
+function openCreate(k){createKind=k;createStep=1;createRecur=false;openModal('create');}

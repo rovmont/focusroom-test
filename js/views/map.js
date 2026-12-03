@@ -22,7 +22,7 @@ const FEATURES={
   ['Ambient sound and finish chime','Library, café, or rain in solo & focus rooms.',"quickJoin('a')"],
   ['Rotating host & optional camera','Host rotates each block; camera only in labeled rooms.',"quickJoin('d')"],
   ['Resource drawer & private log','Links, streak, drift time, and recall notes.',"go('log')"],
-  ['Profile customization','Avatar initials, colors, accessories, and defaults.',"go('profile')"]],
+  ['Profile & Plus perks','Avatar customization, weekly trends, and recurring blockmate rooms.',"go('profile')"]],
  wont:[
   ['Mandatory webcam','Defeats the camera-free idea.'],
   ['1-on-1 rooms with strangers','Safety risk. Open rooms require 3+.'],

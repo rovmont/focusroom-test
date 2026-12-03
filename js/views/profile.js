@@ -27,13 +27,14 @@ function profilePage(){
       <label class="pref-row"><span>Low-data mode</span><input type="checkbox" ${lowBw?'checked':''} onchange="toggleLowBw()"></label>
      </div>
     </section>
-    <section class="panel prof-card">
-     <div class="side-title">Avatar customization</div>
-     <div style="display:grid;gap:16px">
+    <section class="panel prof-card ${profile.plus?'':'locked'}">
+     <div class="side-title" style="justify-content:space-between"><span>Avatar customization <span class="plus-badge">Plus</span></span>${profile.plus?`<button type="button" class="btn btn-light btn-sm" onclick="togglePlus(false)">Turn off Plus</button>`:''}</div>
+     <div class="${profile.plus?'':'blurred'}" style="display:grid;gap:16px">
       <div><label class="solo-lbl" for="profIni">Display initials</label><input class="field field-sm" id="profIni" maxlength="3" style="max-width:120px;text-transform:uppercase;font-weight:800" value="${esc(profile.initials||'YOU')}" oninput="profile.initials=(this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')||'YOU');updateAvatarPreview()"></div>
       <div><div class="solo-lbl">Color</div><div class="swatches">${colors.map(c=>`<button type="button" class="sw ${c} ${profile.color===c?'on':''}" aria-label="${c}" onclick="profile.color='${c}';render()"></button>`).join('')}</div></div>
       <div><div class="solo-lbl">Accessory</div><div class="acc-pick">${accs.map(([a,l])=>`<button type="button" class="${profile.acc===a?'on':''}" onclick="profile.acc='${a}';render()">${a?ic(a)+' ':''}${l}</button>`).join('')}</div></div>
      </div>
+     ${profile.plus?'':`<div class="over"><div><b style="display:block;margin-bottom:6px;color:var(--forest)">Custom initials, colors &amp; badges</b><p style="margin:0 0 12px;font-size:12px;color:var(--muted)">FocusRoom Plus · ₱99/mo</p>${btn('Unlock with Plus','togglePlus(true)','btn-primary btn-sm')}</div></div>`}
     </section>
    </div>
   </main>`;

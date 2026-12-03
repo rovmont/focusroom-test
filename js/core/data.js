@@ -39,7 +39,7 @@ let verified=false,consented=false,page='welcome',S=null,filterTag='All',filterT
 let calmMode=false,lowBw=false;
 let soloStep=1,createStep=1;
 let soloDraft={pace:'steady',task:'Review my course notes',parts:5,firstStep:'Open notes & read heading 1',corner:true};
-let profile={initials:'YOU',color:'av-you',acc:''};
+let profile={plus:/[?&]demo=pitch\b/i.test(location.search),initials:'YOU',color:'av-you',acc:''};
 let wrapPick='',wrapProofMode='file',flagPick='',voteState=null,checkPick='',reactTarget=null,leaveTo='';
 const today=new Date();
 let log=[

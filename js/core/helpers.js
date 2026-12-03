@@ -48,7 +48,8 @@ function toast(msg){
   el.addEventListener('pointercancel',end);
 }
 function dayLabel(d){const x=new Date(today);x.setDate(x.getDate()+d);return d===0?'Today':d===-1?'Yesterday':x.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'});}
-function myAvatar(){return `<span class="avatar ${profile.color}">${esc(profile.initials||'YOU')}${profile.acc?`<span class="acc">${ic(profile.acc)}</span>`:''}</span>`;}
+function myAvatar(){return `<span class="avatar ${profile.plus?profile.color:'av-you'}">${esc(profile.plus?(profile.initials||'YOU'):'YOU')}${profile.plus&&profile.acc?`<span class="acc">${ic(profile.acc)}</span>`:''}</span>`;}
+function togglePlus(on){profile.plus=(on===undefined?!profile.plus:Boolean(on));if(!profile.plus){profile.color='av-you';profile.acc='';}rerender();toast(profile.plus?'Plus enabled · perks unlocked':'Plus turned off');}
 function counted(){return log.filter(l=>!l.uncounted);}
 function streak(){const days=new Set(counted().map(l=>l.d));let s=0;for(let d=days.has(0)?0:-1;days.has(d);d--)s++;return s;}
 function room(id){return rooms.find(r=>r.id===id);}
