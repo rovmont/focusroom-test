@@ -27,7 +27,7 @@ css/                Loaded in order; later files deliberately override earlier o
   rooms.css           Avatars, page frame, room lists and cards
   session.css         Shared session building blocks (timer, tiles, shared screen, fields)
   modal.css           Dialogs and form controls
-  pages.css           Outcome, log, Plus, feature map, footer, toast, responsive rules
+  pages.css           Outcome, log, profile, feature map, footer, toast, responsive rules
   rooms-v3.css        Focus room and study session screens, consent sheet
   glass.css           v3.3 liquid-glass material, floating tab bar
   controls.css        v3.4 single control style
@@ -36,7 +36,7 @@ css/                Loaded in order; later files deliberately override earlier o
 js/                 Plain scripts sharing one global scope (inline onclick handlers rely on it)
   core/               glass refraction, icons, sample data and state, helpers, activity tracking, sound
   nav.js              Navigation, return chip, sign-in gate
-  views/              welcome, room lists, log, Plus, feature map, outcome
+  views/              welcome, room lists, log, profile, feature map, outcome
   session/            joining, shared desk/panel pieces, solo sprint launchpad (solo.js),
                       focus room, study session, phases, per-second updates,
                       simulated proof upload and recall check (proof.js)

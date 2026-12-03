@@ -4,21 +4,19 @@
    then puts the session and sign-in back the way they were when it ends. */
 const TOUR_EMAIL='demo.student@university.edu.ph';
 const TOUR=[
- {title:'Welcome to FocusRoom',text:'Study solo with a first-step launchpad, or side by side with verified classmates as an avatar—no webcam needed. This quick tour takes about a minute.',show:()=>tourGo('welcome')},
- {sel:'.hero-ctas',title:'Three ways to focus',text:'Start a Solo sprint right away, join silent Focus rooms (private or 3+ open campus), or join Study sessions with turn-based talking.',show:()=>tourGo('welcome')},
- {sel:'#nav,#tabbar',title:'Getting around',text:'Switch between Solo, Focus rooms, Study sessions, your private Log, Plus, and the Feature map from here.',show:()=>tourGo('welcome')},
- {sel:'.solo-card',title:'Solo sprint launchpad',text:'More than a basic Pomodoro: match your energy level (15m/25m/50m), commit to a tiny 2-minute first step, and optionally enable the anonymous Quiet Campus Corner.',show:()=>{tourSignIn();tourGo('solo');}},
- {sel:'.room-grid .room',title:'Private or campus-open rooms',text:'Filter by course tag, private invite-only classmate rooms (start right away), or open campus rooms (3+ student safety rule). Scroll down for free upcoming scheduled blocks.',show:()=>{tourSignIn();tourGo('focus');}},
- {sel:'.phase-bar',title:'One shared rhythm',text:'Inside a focus room, everyone sprints and breaks at the same time. Clear mic/cam status pills and Calm view keep distractions low.',show:()=>tourRoom('a')},
- {sel:'#desks',title:'Seen working, not watched',text:"Every desk shows a classmate's task, progress, and whether they're typing, using the cursor, idle, or away. Tap a desk to send a silent reaction.",show:()=>tourRoom('a')},
- {sel:'#trackPill',title:'Activity tracking',text:"Tracking only notes that you typed or moved your cursor—never keystrokes, screens, or personal history. Tap it any time to see what's tracked.",show:()=>tourRoom('a')},
- {sel:'.fs-side .panel',title:'Your task, out in the open',text:'Declare one task when you join and mark parts done as you go. A check-in halfway through keeps you on track.',show:()=>tourRoom('a')},
- {sel:'.modal .drop',modal:'wrap',title:'Flexible verification at wrap-up',text:"Upload proof of work OR write a 1-sentence recall summary when reading or reviewing. Only you see your file or note.",show:tourWrap},
- {sel:'.modal .reveal-list',narrow:'.modal .proof-warn',modal:'reveal',title:'Results, revealed together',text:"In group rooms, everyone's result appears together once all have shared. Unverified sprints don't count toward your streak.",show:tourReveal},
- {sel:'.stage',title:'Study sessions share a screen',text:'A host shares the problem set while everyone works on their own. The host role rotates each block.',show:()=>tourRoom('d')},
- {sel:'#qpanel',title:'Talk in turns',text:'In the discussion round, raise your hand to join the queue. Your mic turns on only for your own turn.',show:()=>tourRoom('d')},
- {sel:'.stats',title:'Your private log',text:'Your streak, solo & group sessions, drift time, and recall summaries stay private to you. No leaderboards.',show:()=>{tourSignIn();tourGo('log');}},
- {title:"That's the tour",text:'Open the feature map to jump to any feature, or start a Solo sprint right away. You can replay this tour from the feature map.'}
+ {title:'Welcome to FocusRoom',text:'Study solo with a step-by-step launchpad, or side by side with verified classmates as an avatar—no webcam needed.',show:()=>tourGo('welcome')},
+ {sel:'.hero-ctas',title:'Three ways to focus',text:'Start a Solo sprint, join silent Focus rooms, or join Study sessions with turn-based talking.',show:()=>tourGo('welcome')},
+ {sel:'#nav,#tabbar',title:'Navigation',text:'Switch between Solo, Focus rooms, Study sessions, My log, Profile, and Feature map from here.',show:()=>tourGo('welcome')},
+ {sel:'.solo-wizard',title:'Step-by-step Solo sprint',text:'Pick your pace (15m/25m/50m), set your task and first 2-minute step, then choose your space.',show:()=>{tourSignIn();soloStep=1;tourGo('solo');}},
+ {sel:'.room-grid .room',title:'Private or open campus rooms',text:'Join invite-only classmate rooms right away, or open campus rooms with a 3-student safety rule.',show:()=>{tourSignIn();tourGo('focus');}},
+ {sel:'.phase-bar',title:'Shared rhythm',text:'Sprints and breaks run together, with clear mic/cam badges and Calm view.',show:()=>tourRoom('a')},
+ {sel:'#desks',title:'Seen working, not watched',text:'Desks show live typing or cursor activity. Tap any desk to send a silent reaction.',show:()=>tourRoom('a')},
+ {sel:'#trackPill',title:'Activity tracking',text:'Detects typing or cursor rhythm only—never keystrokes, screens, or personal profiles.',show:()=>tourRoom('a')},
+ {sel:'.modal .drop',modal:'wrap',title:'Flexible verification',text:'Upload proof of work or write a 1-sentence recall takeaway when reviewing notes.',show:tourWrap},
+ {sel:'.modal .reveal-list',narrow:'.modal .proof-warn',modal:'reveal',title:'Results revealed together',text:'Everyone sees results at once after sharing.',show:tourReveal},
+ {sel:'.stage',title:'Study sessions',text:'A rotating host shares the problem set while mics unlock strictly one turn at a time.',show:()=>tourRoom('d')},
+ {sel:'.stats',title:'My log & Profile',text:'Track streaks, weekly focus minutes, and drift time privately—and customize your avatar in Profile.',show:()=>{tourSignIn();tourGo('log');}},
+ {title:"You're all set",text:'Explore on your own or jump anywhere from the Feature map.'}
 ];
 let tourI=null,tourSaved=null,tourTimer=null;
 

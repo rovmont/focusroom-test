@@ -20,7 +20,7 @@ setInterval(()=>{
 
 /* ---------- render ---------- */
 function render(){
-  const views={welcome,solo:soloPage,focus:()=>listPage('focus'),study:()=>listPage('study'),solosession:()=>S&&S.room?soloSession():soloPage(),fsession:()=>S&&S.room?focusSession():listPage('focus'),ssession:()=>S&&S.room?studySession():listPage('study'),outcome:outcomePage,log:logPage,plus:plusPage,map:mapPage};
+  const views={welcome,solo:soloPage,focus:()=>listPage('focus'),study:()=>listPage('study'),solosession:()=>S&&S.room?soloSession():soloPage(),fsession:()=>S&&S.room?focusSession():listPage('focus'),ssession:()=>S&&S.room?studySession():listPage('study'),outcome:outcomePage,log:logPage,profile:profilePage,map:mapPage};
   document.getElementById('app').innerHTML=(views[page]||welcome)();renderNav();
 }
 if(document.documentElement.classList.contains('lg-refract'))buildLensMap();

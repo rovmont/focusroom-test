@@ -63,38 +63,35 @@ function goalHtml(){const [d,a]=goalCount();return `<div class="goal" id="goal">
 function ringHtml(r,id){const len=phaseLen(r)||1;const p=r.phase==='lobby'?0:Math.min(100,(1-r.remain/len)*100);return `<div class="ring ${r.phase==='break'?'break':r.phase==='discuss'?'discuss':r.phase==='solo'?'solo':''}" id="${id}" style="--p:${p}"><div><div><div class="t" id="${id}T">${r.phase==='lobby'?(S.countdown!=null?'0:0'+S.countdown:'--:--'):fmt(r.remain)}</div><small id="${id}L">${phaseName(r)}</small></div></div></div>`;}
 function trackPill(){const on=trackingOn();return `<button class="track-pill ${on?'':'paused'}" id="trackPill" onclick="openModal('privacy')"><span class="pulse"></span><span id="trackPillT">${on?'Activity tracking on':'Tracking paused'}</span> ${tier('must')}</button>`;}
 function myTaskPanel(){
-  return `<div class="p-title">Your task ${tier('must')} <span style="font-weight:600;font-size:11px;color:var(--muted)">${S.kind==='solo'?'private to you':'visible to the room'}</span></div>
+  return `<div class="p-title">Your task</div>
   <div style="font-weight:850;font-size:15px;margin-bottom:10px;overflow-wrap:anywhere">${esc(S.task)}</div>
-  <div class="stepper"><button onclick="step(-1)" aria-label="Undo one part">${ic('minus')}</button><span class="count" id="myCount">${S.done}<small>/${S.total} parts</small></span><button onclick="step(1)" aria-label="Mark one more part done">${ic('plus')}</button>${S.done<S.total?btn('Mark task done','step(99)','btn-light btn-sm'):'<span class="act act-done">'+ic('check')+' Done</span>'}</div>
-  ${S.check?`<div class="checkline" style="margin-top:10px">Check-in · ${esc(S.check.status)}${S.check.note?` · “${esc(S.check.note)}”`:''} ${tier('should')}</div>`:''}
+  <div class="stepper"><button onclick="step(-1)" aria-label="Undo one part">${ic('minus')}</button><span class="count" id="myCount">${S.done}<small>/${S.total}</small></span><button onclick="step(1)" aria-label="Mark one more part done">${ic('plus')}</button>${S.done<S.total?btn('Done','step(99)','btn-light btn-sm'):'<span class="act act-done">'+ic('check')+' Done</span>'}</div>
+  ${S.check?`<div class="checkline" style="margin-top:10px">${esc(S.check.status)}${S.check.note?` · “${esc(S.check.note)}”`:''}</div>`:''}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${btn('Check in',"openModal('checkin')",'btn-outline btn-sm')}</div>`;
 }
 function myActPanel(){
-  return `<div class="p-title">Your activity ${tier('must')}</div><div class="my-act">
-  <div class="row"><span>Right now</span><span id="myActNow">${actLabel(myState(),idleSecs())}</span></div>
-  <div class="row"><span>Active this sprint</span><strong id="myActPct">${pct()}%</strong></div>
-  <div class="row"><span>Drift time (idle/away)</span><span id="myDrift" style="font-variant-numeric:tabular-nums;font-weight:750">${fmt(S.driftSec||0)}</span></div>
+  return `<div class="p-title">Your activity</div><div class="my-act">
+  <div class="row"><span>Now</span><span id="myActNow">${actLabel(myState(),idleSecs())}</span></div>
+  <div class="row"><span>Active</span><strong id="myActPct">${pct()}%</strong></div>
+  <div class="row"><span>Drift</span><span id="myDrift" style="font-variant-numeric:tabular-nums;font-weight:750">${fmt(S.driftSec||0)}</span></div>
   <div class="bar" style="margin:0;max-width:none"><div id="myActBar" style="width:${pct()}%"></div></div>
-  <div class="foot-note">${S.kind==='solo'?'Stays 100% private inside this browser tab.':'The room sees Typing, Using cursor, Idle, or Away. Only you see this percentage.'} Idle starts after ${IDLE_AFTER}s and Away after ${AWAY_AFTER}s in this demo.</div>
-  <button class="btn btn-light btn-sm" style="justify-self:start" onclick="openModal('privacy')">What's tracked?</button></div>`;
+  <button class="btn btn-light btn-sm" style="justify-self:start" onclick="openModal('privacy')">Privacy details</button></div>`;
 }
 function pct(){return S&&S.elapsed?Math.round(S.activeSec/S.elapsed*100):100;}
-function resPanel(){return `<div class="p-title">Resource drawer ${tier('could')}</div><div class="res-list" id="resList">${resHtml()}</div>
-  <div class="res-form"><input class="field field-sm" id="resTitle" maxlength="60" placeholder="Title, e.g. Lecture 5 slides" onkeydown="if(event.key==='Enter')addRes()"><input class="field field-sm" id="resUrl" maxlength="300" placeholder="https://…" onkeydown="if(event.key==='Enter')addRes()"><div id="resErr" class="err-msg" hidden></div><button class="btn btn-light btn-sm" type="button" onclick="addRes()">Add link for the room</button></div>`;}
-function resHtml(){const l=S.room.resources||[];return l.length?l.map(x=>`<div class="res"><span class="ic-box">${ic('link')}</span><div style="min-width:0"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a><small>Added by ${esc(x.by)}</small></div></div>`).join(''):'<div class="foot-note">No links yet.</div>';}
+function resPanel(){return `<div class="p-title">Resources</div><div class="res-list" id="resList">${resHtml()}</div>
+  <div class="res-form"><input class="field field-sm" id="resTitle" maxlength="60" placeholder="Title" onkeydown="if(event.key==='Enter')addRes()"><input class="field field-sm" id="resUrl" maxlength="300" placeholder="https://…" onkeydown="if(event.key==='Enter')addRes()"><div id="resErr" class="err-msg" hidden></div><button class="btn btn-light btn-sm" type="button" onclick="addRes()">Add link</button></div>`;}
+function resHtml(){const l=S.room.resources||[];return l.length?l.map(x=>`<div class="res"><span class="ic-box">${ic('link')}</span><div style="min-width:0"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a><small>${esc(x.by)}</small></div></div>`).join(''):'<div class="foot-note">No links yet.</div>';}
 function addRes(e){e&&e.preventDefault&&e.preventDefault();const t=document.getElementById('resTitle'),u=document.getElementById('resUrl'),er=document.getElementById('resErr');const title=t.value.trim(),url=u.value.trim();
-  if(!title||!/^https?:\/\/\S+\.\S+/i.test(url)){er.hidden=false;er.textContent='Add a title and a full link that starts with https://';return;}
-  er.hidden=true;S.room.resources.push({t:title,u:url,by:'You'});t.value='';u.value='';document.getElementById('resList').innerHTML=resHtml();toast('Link added to the drawer');}
-function safetyPanel(){return `<div class="p-title">Safety &amp; trust ${tier('must')}</div><button class="btn btn-danger btn-sm" onclick="openModal('flag')">Flag a participant</button>
-  <div class="divider"></div><div class="p-title">Left out on purpose ${tier('wont')}</div>
-  <div class="tip wont" style="display:grid;gap:6px"><span><b>No chat box.</b> Use silent reactions${S.kind==='study'?' and speaking turns':''} instead.</span><span><b>No keystroke or screen recording.</b> Tracking only knows that you typed or moved your cursor.</span><span><b>No profile stalking.</b> Classmates never see your email, past logs, or personal profile.</span>${S.kind==='focus'?'<span><b>No cameras or mics.</b> Focus rooms are avatar only.</span>':'<span><b>No required webcam.</b> Camera is optional and only where the room label allows it.</span>'}</div>`;}
-function shortcuts(){const r=S.room;return `<div class="test-tools"><strong>Prototype shortcuts</strong>Jump to moments that normally happen later.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-  ${S.kind==='solo'&&isWorking(r)&&!S.drifting?btn('Simulate drift pause',"simDrift()",'btn-outline btn-sm'):''}
-  ${r.phase==='lobby'?'':btn('Preview check-in',"openModal('checkin')",'btn-outline btn-sm')}
-  ${isWorking(r)?btn(`Skip to end of ${S.kind==='study'?'work block':'sprint'}`,"skipEnd()",'btn-outline btn-sm'):''}
-  ${!isWorking(r)&&r.phase!=='lobby'?btn(S.kind==='study'?'Skip to next work block':'Skip to end of break',"skipEnd()",'btn-outline btn-sm'):''}
-  ${S.kind!=='solo'&&S.peers.length?btn('Get a reaction',"fakeReaction()",'btn-outline btn-sm'):''}</div></div>`;}
-function simDrift(){track.last=Date.now()-(IDLE_AFTER+2)*1000;S.drifting=true;S.driftSec=(S.driftSec||0)+60;rerender();toast('Simulated phone drift · tap Back on task');}
+  if(!title||!/^https?:\/\/\S+\.\S+/i.test(url)){er.hidden=false;er.textContent='Add a title and a full https:// link';return;}
+  er.hidden=true;S.room.resources.push({t:title,u:url,by:'You'});t.value='';u.value='';document.getElementById('resList').innerHTML=resHtml();toast('Link added');}
+function safetyPanel(){return `<div class="p-title">Safety</div><button class="btn btn-danger btn-sm" onclick="openModal('flag')">Flag participant</button>`;}
+function shortcuts(){const r=S.room;return `<div class="test-tools"><strong>Demo controls</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+  ${S.kind==='solo'&&isWorking(r)&&!S.drifting?btn('Simulate drift',"simDrift()",'btn-outline btn-sm'):''}
+  ${r.phase==='lobby'?'':btn('Check-in',"openModal('checkin')",'btn-outline btn-sm')}
+  ${isWorking(r)?btn('End block',"skipEnd()",'btn-outline btn-sm'):''}
+  ${!isWorking(r)&&r.phase!=='lobby'?btn('Next block',"skipEnd()",'btn-outline btn-sm'):''}
+  ${S.kind!=='solo'&&S.peers.length?btn('Test reaction',"fakeReaction()",'btn-outline btn-sm'):''}</div></div>`;}
+function simDrift(){track.last=Date.now()-(IDLE_AFTER+2)*1000;S.drifting=true;S.driftSec=(S.driftSec||0)+60;rerender();toast('Drift detected · tap Back on task');}
 function step(n){const was=S.done>=S.total;S.done=Math.max(0,Math.min(S.total,S.done+n));if(!was&&S.done>=S.total){chime();toast(S.kind==='solo'?'Task complete!':'Task done. The room sees your check mark.');}rerender();}
 function skipEnd(){S.room.remain=isWorking(S.room)?6:3;S.wrapShown=false;}
 function fakeReaction(){const p=S.peers.filter(x=>!x.left)[0];if(!p)return;const r=REACTIONS[rand(4)];floatOn('you',r[0]);toast(`${p.name} sent “${r[1]}”`);}

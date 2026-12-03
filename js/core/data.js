@@ -10,22 +10,22 @@ const BREAK_LEN=5*60;
 const IDLE_AFTER=10, AWAY_AFTER=45; // seconds, shortened for the demo (real app: 1 and 5 minutes)
 
 const SOLO_PACES=[
- {id:'low',label:'Gentle ramp',min:15,sub:'Low energy · ease in slowly'},
- {id:'steady',label:'Steady sprint',min:25,sub:'Standard focus rhythm'},
- {id:'deep',label:'Deep block',min:50,sub:'Long problem sets or writing'}
+ {id:'low',label:'Gentle ramp',min:15},
+ {id:'steady',label:'Steady sprint',min:25},
+ {id:'deep',label:'Deep block',min:50}
 ];
 const FIRST_STEP_CHIPS=['Open notes & read heading 1','Solve item #1 only','Write 2 rough sentences','List 3 flashcards to review'];
 const SOLO_CORNER_COUNT=18;
 
 let rooms=[
- {id:'a',kind:'focus',vis:'public',campus:'university.edu.ph',name:'Library Sprint',len:25,phase:'focus',remain:18*60+25,count:4,capacity:6,desc:'Quiet accountability for reading, writing, and assignments.',tags:['Computer Science','Psychology']},
- {id:'b',kind:'focus',vis:'public',campus:'other.edu.ph',name:'Deep Work Block',len:50,phase:'break',remain:3*60+10,count:5,capacity:6,desc:'Longer sprints for projects and exam prep. On a shared break right now.',tags:['Engineering','Thesis']},
- {id:'p1',kind:'focus',vis:'private',campus:'university.edu.ph',name:'Block 4 Thesis Desk',len:25,phase:'focus',remain:14*60+12,count:2,capacity:5,subject:'Invite-only · familiar classmates',desc:'Private desk for blockmates. Starts right away with 1–2+ invited peers.',tags:['Thesis','Engineering']},
- {id:'e',kind:'focus',vis:'public',campus:'university.edu.ph',name:'Thesis Writing Hour',len:50,phase:'lobby',remain:0,count:2,capacity:6,subject:'Chapter drafts',desc:'Open campus room. Starts together as soon as 3 students are ready.',tags:['Thesis']},
- {id:'c',kind:'study',vis:'public',campus:'university.edu.ph',name:'Peer Study Circle',len:40,disc:10,phase:'discuss',remain:6*60+30,count:4,capacity:6,subject:'Psych stats · hypothesis testing',desc:'Solo work blocks, then a turn-based discussion round.',tags:['Psychology','Nursing'],video:false,screen:'stats'},
- {id:'d',kind:'study',vis:'public',campus:'other.edu.ph',name:'OS Scheduling Review',len:50,disc:10,phase:'work',remain:22*60+5,count:4,capacity:8,subject:'CPU scheduling',desc:'The host shares the problem set. Questions wait for the discussion round.',tags:['Computer Science'],video:true,screen:'os'},
- {id:'p2',kind:'study',vis:'private',campus:'university.edu.ph',name:'Bio Lab Group 2',len:25,disc:10,phase:'work',remain:11*60+45,count:2,capacity:5,subject:'Invite-only · lab partners',desc:'Private study circle for known classmates. No 3-person wait required.',tags:['Nursing'],video:false,screen:'board'},
- {id:'f',kind:'study',vis:'public',campus:'university.edu.ph',name:'Board Exam Circle',len:25,disc:10,phase:'work',remain:9*60+40,count:3,capacity:6,subject:'Review questions',desc:'Short work blocks, then the group goes through the hard items.',tags:['Nursing','Board exam review','Engineering'],video:false,screen:'board'}
+ {id:'a',kind:'focus',vis:'public',campus:'university.edu.ph',name:'Library Sprint',len:25,phase:'focus',remain:18*60+25,count:4,capacity:6,desc:'',tags:['Computer Science','Psychology']},
+ {id:'b',kind:'focus',vis:'public',campus:'other.edu.ph',name:'Deep Work Block',len:50,phase:'break',remain:3*60+10,count:5,capacity:6,desc:'',tags:['Engineering','Thesis']},
+ {id:'p1',kind:'focus',vis:'private',campus:'university.edu.ph',name:'Block 4 Thesis Desk',len:25,phase:'focus',remain:14*60+12,count:2,capacity:5,subject:'Invite-only',desc:'',tags:['Thesis','Engineering']},
+ {id:'e',kind:'focus',vis:'public',campus:'university.edu.ph',name:'Thesis Writing Hour',len:50,phase:'lobby',remain:0,count:2,capacity:6,subject:'Chapter drafts',desc:'',tags:['Thesis']},
+ {id:'c',kind:'study',vis:'public',campus:'university.edu.ph',name:'Peer Study Circle',len:40,disc:10,phase:'discuss',remain:6*60+30,count:4,capacity:6,subject:'Psych stats · hypothesis testing',desc:'',tags:['Psychology','Nursing'],video:false,screen:'stats'},
+ {id:'d',kind:'study',vis:'public',campus:'other.edu.ph',name:'OS Scheduling Review',len:50,disc:10,phase:'work',remain:22*60+5,count:4,capacity:8,subject:'CPU scheduling',desc:'',tags:['Computer Science'],video:true,screen:'os'},
+ {id:'p2',kind:'study',vis:'private',campus:'university.edu.ph',name:'Bio Lab Group 2',len:25,disc:10,phase:'work',remain:11*60+45,count:2,capacity:5,subject:'Invite-only · lab partners',desc:'',tags:['Nursing'],video:false,screen:'board'},
+ {id:'f',kind:'study',vis:'public',campus:'university.edu.ph',name:'Board Exam Circle',len:25,disc:10,phase:'work',remain:9*60+40,count:3,capacity:6,subject:'Review questions',desc:'',tags:['Nursing','Board exam review','Engineering'],video:false,screen:'board'}
 ];
 rooms.forEach(r=>r.resources=[{t:r.kind==='study'?'Shared problem set':'Pomodoro tips',u:'https://example.org/'+(r.kind==='study'?'problem-set':'pomodoro'),by:'Alex J.'}]);
 
@@ -37,8 +37,9 @@ let upcomingSlots=[
 
 let verified=false,consented=false,page='welcome',S=null,filterTag='All',filterTags=[],filterVis='all',filterCampus=false,filtersOpen=false,showTiers=true,pendingAfter=null,modalName='';
 let calmMode=false,lowBw=false;
+let soloStep=1,createStep=1;
 let soloDraft={pace:'steady',task:'Review my course notes',parts:5,firstStep:'Open notes & read heading 1',corner:true};
-let profile={color:'av-you',acc:'',plus:false};
+let profile={initials:'YOU',color:'av-you',acc:''};
 let wrapPick='',wrapProofMode='file',flagPick='',voteState=null,checkPick='',reactTarget=null,leaveTo='';
 const today=new Date();
 let log=[
