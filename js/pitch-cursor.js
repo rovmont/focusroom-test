@@ -66,12 +66,13 @@
     {find:()=>document.querySelector('#modalRoot .choices .choice:first-child')},
     {find:()=>modalBtn('.btn-primary','Back'),fastVote:true},
 
-    // Scene 5: My log & My profile customization
+    // Scene 5: My log, My profile customization & Keynote MVP Summary finale
     {find:()=>byText('.nav-link','My log')},
     {find:()=>byText('.nav-link','Profile')},
     {find:()=>document.getElementById('profIni'),act:el=>{el.value='JD';profile.initials='JD';updateAvatarPreview();el.blur();}},
     {find:()=>document.querySelector('.sw.av-blue')},
-    {find:()=>byText('.acc-pick button','Headphones')}
+    {find:()=>byText('.acc-pick button','Headphones')},
+    {find:()=>document.querySelector('.brand'),act:()=>{go('summary');}}
   ];
 
   let idx=0,active=true,busy=false,synthetic=false,lastTarget=null,scrollT=null;

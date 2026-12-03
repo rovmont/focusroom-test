@@ -20,10 +20,15 @@ setInterval(()=>{
 
 /* ---------- render ---------- */
 function render(){
-  const views={welcome,solo:soloPage,focus:()=>listPage('focus'),study:()=>listPage('study'),solosession:()=>S&&S.room?soloSession():soloPage(),fsession:()=>S&&S.room?focusSession():listPage('focus'),ssession:()=>S&&S.room?studySession():listPage('study'),outcome:outcomePage,log:logPage,profile:profilePage,map:mapPage};
+  const views={welcome,solo:soloPage,focus:()=>listPage('focus'),study:()=>listPage('study'),solosession:()=>S&&S.room?soloSession():soloPage(),fsession:()=>S&&S.room?focusSession():listPage('focus'),ssession:()=>S&&S.room?studySession():listPage('study'),outcome:outcomePage,log:logPage,profile:profilePage,map:mapPage,summary:summaryPage};
+  document.body.classList.toggle('summary-mode',page==='summary');
   document.getElementById('app').innerHTML=(views[page]||welcome)();renderNav();
 }
 if(document.documentElement.classList.contains('lg-refract'))buildLensMap();
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalName&&!['vote','consent','reveal'].includes(modalName))closeModal();});
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modalName&&!['vote','consent','reveal'].includes(modalName))closeModal();
+  else if(e.key==='Escape'&&!modalName&&page==='summary')go('welcome');
+});
+if(/[?&]view=summary\b/i.test(location.search))page='summary';
 render();
-if(!/[?&](notour|demo)=/i.test(location.search))startTour(); // guided tour on every visit (pass ?demo=pitch when recording)
+if(!/[?&](notour|demo|view)=/i.test(location.search))startTour(); // guided tour on every visit (pass ?demo=pitch when recording)

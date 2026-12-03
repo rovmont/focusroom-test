@@ -32,6 +32,6 @@ const FEATURES={
   ['Recording keystrokes or screens','Tracking only knows that you were active.']]
 };
 function mapPage(){
-  return `<main class="page shell"><div class="page-top"><div><h2>Feature map</h2></div>${btn('Replay tour','startTour()','btn-light')}</div>
+  return `<main class="page shell"><div class="page-top"><div><h2>Feature map</h2></div><div class="top-actions">${btn('MVP summary',"go('summary')",'btn-primary')}${btn('Replay tour','startTour()','btn-light')}</div></div>
   <div class="map">${Object.keys(FEATURES).map(k=>`<section class="col-card"><h3>${TIERS[k]} have</h3>${FEATURES[k].map(f=>`<div class="fitem"><b>${f[0]}</b><small>${f[1]}</small>${f[2]?`<button class="btn btn-light btn-sm" onclick="${f[2]}">Open</button>`:''}</div>`).join('')}</section>`).join('')}</div></main>`;
 }
