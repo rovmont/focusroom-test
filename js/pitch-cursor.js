@@ -9,9 +9,12 @@
   const byText=(sel,txt)=>[...document.querySelectorAll(sel)].find(el=>el.textContent.includes(txt));
   const modalBtn=(cls,txt)=>[...document.querySelectorAll('#modalRoot .modal '+cls)].find(el=>!txt||el.textContent.includes(txt));
 
+  let gmailDemoed=false;
   const STEPS=[
-    // Scene 1: Welcome, .edu sign-in & 2x2 privacy consent
-    {find:()=>document.querySelector('.hero-ctas .btn-primary')},
+    // Scene 1: Welcome, personal email block, .edu sign-in & 2x2 privacy consent
+    {find:()=>document.querySelector('.hero-ctas .btn-primary'),act:el=>{el.click();const em=document.getElementById('email');if(em&&!gmailDemoed){gmailDemoed=true;em.value='juan.delacruz@gmail.com';}}},
+    {find:()=>modalBtn('.btn-primary','Send code')},
+    {find:()=>document.getElementById('email'),act:el=>{el.value='juan.delacruz@university.edu.ph';el.classList.remove('err');const er=document.getElementById('emailErr');if(er)er.hidden=true;el.blur();}},
     {find:()=>modalBtn('.btn-primary','Send code')},
     {find:()=>modalBtn('.btn-primary','Verify')},
     {find:()=>document.getElementById('agreeChk')},
