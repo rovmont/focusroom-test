@@ -146,3 +146,13 @@ html.lg-refract .glass.refract::before{filter:url(#lgRefract)}
 .hero:after{pointer-events:none;z-index:0}.hero-inner{position:relative;z-index:1}
 .ic-box{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(31,158,108,.14);color:var(--forest2);flex-shrink:0}.media .ic-box{width:22px;height:22px;border-radius:6px}.m-mic .ic-box{background:rgba(63,104,194,.16);color:var(--blue-ink)}
 .entry .res-chip{justify-self:start}
+
+/* virtual pitch cursor (?demo=pitch&cursor=1) */
+.pitch-cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .2s ease;filter:drop-shadow(0 4px 10px rgba(15,59,41,.28))}
+.pitch-cursor svg{width:26px;height:26px;display:block;transform:translate(-3px,-2px);transition:transform .14s var(--spring)}
+.pitch-cursor.clicking svg{transform:translate(-3px,-2px) scale(.84)}
+.pitch-cursor .pc-ripple{position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.pitch-cursor.clicking .pc-ripple{animation:pcRipple .32s ease-out}
+@keyframes pcRipple{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.8)}}
+.pitch-target-ring{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2px rgba(31,158,108,.45),0 0 18px rgba(31,158,108,.22);opacity:0;transition:transform .42s cubic-bezier(.22,1,.36,1),width .28s ease,height .28s ease,opacity .2s ease}
+
